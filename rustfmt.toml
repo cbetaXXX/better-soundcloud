@@ -1,0 +1,5 @@
+# rustfmt configuration for every Rust crate in the repository (`core/`, `apps/linux/`).
+# Stable options only: `cargo fmt --check` must stay free of "unstable features" warnings.
+
+edition = "2024"
+max_width = 100

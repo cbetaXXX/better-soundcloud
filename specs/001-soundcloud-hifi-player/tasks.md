@@ -15,7 +15,7 @@
 
 **Цель M0**: доказать сквозной тракт `токен → поток/файл → PCM → biquad → вывод` на Windows, Android и Linux. Код пишется в финальных каталогах и за финальным C ABI.
 
-- [ ] T001 [P] [US1] Инициализация плоского скелета репозитория и Rust-крейта `core/`
+- [x] T001 [P] [US1] Инициализация плоского скелета репозитория и Rust-крейта `core/`
 
 - **scope_files**: `core/Cargo.toml`, `core/src/lib.rs`, `core/src/api/mod.rs`, `core/src/auth/mod.rs`, `core/src/cache/mod.rs`, `core/src/decode/mod.rs`, `core/src/dsp/mod.rs`, `core/src/ffi/mod.rs`, `.gitignore`, `rustfmt.toml`
 - **steps**:

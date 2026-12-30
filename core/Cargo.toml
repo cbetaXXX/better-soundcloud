@@ -1,0 +1,59 @@
+# Better SoundCloud core: the single Rust owner of networking, auth, cache, decoding,
+# DSP and player state (constitution I). Native clients consume only the C ABI built
+# from this crate (`soundcore.dll` / `libsoundcore.so` / `libsoundcore.a`) through
+# `core/include/soundcore.h`; they never depend on this crate as a Rust library.
+#
+# Flat monorepo (plan.md "Structure Decision"): this manifest is intentionally not a
+# workspace and has no workspace wrapper above it.
+
+[package]
+name = "soundcore"
+version = "0.1.0"
+edition = "2024"
+# Highest minimum supported Rust version among the pinned dependencies (rusqlite).
+rust-version = "1.89"
+publish = false
+license-file = "../LICENSE"
+description = "Better SoundCloud core: network, auth, cache, decoding, DSP and player state behind a versioned C ABI"
+
+[lib]
+name = "soundcore"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+# Dependency policy (constitution V): every entry is pinned to an exact version and
+# exists for a named task; nothing is added "for the future".
+
+[dependencies]
+# HTTP transport for `api` / `auth` (T003, T010, T014). Blocking client for the core's
+# dedicated worker threads, so no async runtime enters the audio core. Default
+# features: rustls TLS and gzip.
+ureq = "=3.6.1"
+serde = { version = "=1.0.230", features = ["derive"] }
+# JSON is part of the C ABI contract (`*_json` arguments, `out_json` results in
+# contracts/core-c-api.h; preset.schema.json; events.md).
+serde_json = "=1.0.158"
+# `cache`: SQLite with the bundled amalgamation (plan.md "Storage").
+rusqlite = { version = "=0.44.0", features = ["bundled"] }
+# `decode`: Symphonia with exactly the formats named in research.md section 4, plus the
+# PCM codec (WAV samples), SIMD-optimised kernels and tag readers for the local
+# library metadata (T051).
+symphonia = { version = "=0.6.1", default-features = false, features = [
+    "mp3",
+    "aac",
+    "flac",
+    "wav",
+    "pcm",
+    "alac",
+    "isomp4",
+    "opt-simd",
+    "all-meta",
+] }
+# `dsp`: resampler (T021).
+rubato = "=5.2.0"
+# `ffi`: lock-free SPSC ring read from platform audio callbacks (T002, T029).
+rtrb = "=0.4.1"
+
+[build-dependencies]
+# Generates `core/include/soundcore.h` from the Rust FFI declarations (T002, build.rs).
+# The CLI-only `clap` feature is not needed for the library API.
+cbindgen = { version = "=0.29.4", default-features = false }
