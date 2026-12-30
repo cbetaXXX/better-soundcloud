@@ -15,7 +15,7 @@
 
 **Цель M0**: доказать сквозной тракт `токен → поток/файл → PCM → biquad → вывод` на Windows, Android и Linux. Код пишется в финальных каталогах и за финальным C ABI.
 
-### T001 [P] [US1] Инициализация плоского скелета репозитория и Rust-крейта `core/`
+- [ ] T001 [P] [US1] Инициализация плоского скелета репозитория и Rust-крейта `core/`
 
 - **scope_files**: `core/Cargo.toml`, `core/src/lib.rs`, `core/src/api/mod.rs`, `core/src/auth/mod.rs`, `core/src/cache/mod.rs`, `core/src/decode/mod.rs`, `core/src/dsp/mod.rs`, `core/src/ffi/mod.rs`, `.gitignore`, `rustfmt.toml`
 - **steps**:
@@ -26,7 +26,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml`
 - **done**: `cargo fmt --check`, `cargo clippy --manifest-path core/Cargo.toml -- -D warnings` и smoke-тест проходят; структура каталогов совпадает с `plan.md`.
 
-### T002 [P] [US1] Минимальный C ABI, lock-free ring и генерация `soundcore.h`
+- [ ] T002 [P] [US1] Минимальный C ABI, lock-free ring и генерация `soundcore.h`
 
 - **scope_files**: `core/src/ffi/mod.rs`, `core/src/ffi/session.rs`, `core/src/ffi/ring.rs`, `core/src/ffi/errors.rs`, `core/src/ffi/events.rs`, `core/build.rs`, `core/include/soundcore.h`, `core/tests/ffi_contract.rs`
 - **steps**:
@@ -37,7 +37,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test ffi_contract`
 - **done**: тест зелёный; `core/include/soundcore.h` компилируется как C-заголовок и соответствует `contracts/core-c-api.h` по объявленным M0-символам.
 
-### T003 [P] [US1] M0-проверка `oauth_token` через `/me`
+- [ ] T003 [P] [US1] M0-проверка `oauth_token` через `/me`
 
 - **scope_files**: `core/src/auth/mod.rs`, `core/src/auth/token.rs`, `core/src/auth/secure_store.rs`, `core/src/api/client.rs`, `core/examples/m0_probe.rs`, `core/tests/auth_contract.rs`
 - **steps**:
@@ -48,7 +48,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test auth_contract`; при наличии токена: `SC_TOKEN=... cargo run --manifest-path core/Cargo.toml --example m0_probe -- auth`
 - **done**: валидный токен подтверждается, невалидный даёт `SOUNDCORE_ERR_AUTH`; токен не попадает в логи/файлы.
 
-### T004 [US1] M0-декодер: SoundCloud-поток и локальный файл → PCM f32
+- [ ] T004 [US1] M0-декодер: SoundCloud-поток и локальный файл → PCM f32
 
 - **scope_files**: `core/src/decode/mod.rs`, `core/src/decode/stream.rs`, `core/src/decode/local.rs`, `core/src/decode/hls.rs`, `core/tests/decode_contract.rs`, `core/examples/m0_probe.rs`
 - **steps**:
@@ -59,7 +59,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test decode_contract`
 - **done**: локальный FLAC/WAV и реальный стрим дают корректный PCM (частота/каналы), битые данные возвращают `SOUNDCORE_ERR_DECODE` без паники.
 
-### T005 [P] [US2] M0 RBJ peaking biquad + численный/null тест
+- [ ] T005 [P] [US2] M0 RBJ peaking biquad + численный/null тест
 
 - **scope_files**: `core/src/dsp/biquad.rs`, `core/src/dsp/mod.rs`, `core/tests/dsp_numeric.rs`, `core/tests/dsp_null.rs`
 - **steps**:
@@ -69,7 +69,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test dsp_numeric --test dsp_null`
 - **done**: АЧХ peaking в пределах ±0.5 дБ от расчётной; bypass даёт нулевой остаток (bit-exact).
 
-### T006 [P] [US1] Windows M0 probe: WASAPI shared из C ABI ring
+- [ ] T006 [P] [US1] Windows M0 probe: WASAPI shared из C ABI ring
 
 - **scope_files**: `apps/windows/Probe/Probe.csproj`, `apps/windows/Probe/Program.cs`, `apps/windows/Probe/WasapiProbe.cs`, `apps/windows/Probe/NativeMethods.cs`
 - **steps**:
@@ -80,7 +80,7 @@
 - **verify**: `dotnet build apps/windows/Probe/Probe.csproj -c Release`; `dotnet run --project apps/windows/Probe/Probe.csproj -c Release -- <local-file-or-track>`
 - **done**: ≥ 30 с непрерывного звука из потока/файла; нет underrun на буфере 512–1024; события доходят.
 
-### T007 [P] [US1] Linux M0 probe: PipeWire или ALSA из C ABI ring
+- [ ] T007 [P] [US1] Linux M0 probe: PipeWire или ALSA из C ABI ring
 
 - **scope_files**: `apps/linux/Cargo.toml`, `apps/linux/src/lib.rs`, `apps/linux/src/bin/audio_probe.rs`, `apps/linux/src/audio/mod.rs`, `apps/linux/src/audio/alsa.rs`, `apps/linux/src/audio/pipewire.rs`
 - **steps**:
@@ -91,7 +91,7 @@
 - **verify**: `cargo build --manifest-path apps/linux/Cargo.toml --bin audio_probe`; `cargo run --manifest-path apps/linux/Cargo.toml --bin audio_probe -- <file>`
 - **done**: ≥ 30 с звука; частота вывода соответствует событию `OutputFormat`; нет аллокаций в callback.
 
-### T008 [US1] Android M0: Gradle-скелет, JNI-мост и звуковой probe (AudioTrack/AAudio)
+- [ ] T008 [US1] Android M0: Gradle-скелет, JNI-мост и звуковой probe (AudioTrack/AAudio)
 
 - **scope_files**: `apps/android/settings.gradle.kts`, `apps/android/build.gradle.kts`, `apps/android/app/build.gradle.kts`, `apps/android/app/src/main/AndroidManifest.xml`, `apps/android/app/src/main/java/.../core/CoreBridge.kt`, `apps/android/app/src/main/java/.../audio/PcmProbe.kt`, `core/src/ffi/jni.rs`
 - **steps**:
@@ -102,7 +102,7 @@
 - **verify**: `cd apps/android && ./gradlew :app:assembleDebug`; `./gradlew :app:connectedDebugAndroidTest` (probe на устройстве/эмуляторе)
 - **done**: ≥ 30 с звука на Android-устройстве/эмуляторе; JNI не содержит логики; callback без аллокаций.
 
-### T009 [US1] M0 Gate: замеры, RT-аудит и отчёт
+- [ ] T009 [US1] M0 Gate: замеры, RT-аудит и отчёт
 
 - **scope_files**: `specs/001-soundcloud-hifi-player/m0-gate-report.md`, `specs/001-soundcloud-hifi-player/research.md`
 - **steps**:
@@ -119,7 +119,7 @@
 
 ## M1 — Ядро: API, Auth, SQLite, FFI-контракты
 
-### T010 [P] [US1] SoundCloud API: модели, HTTP-клиент, пагинация, ошибки
+- [ ] T010 [P] [US1] SoundCloud API: модели, HTTP-клиент, пагинация, ошибки
 
 - **scope_files**: `core/src/api/mod.rs`, `core/src/api/client.rs`, `core/src/api/models.rs`, `core/tests/api_contract.rs`
 - **steps**:
@@ -130,7 +130,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test api_contract`
 - **done**: все тесты зелёные; ошибки имеют стабильные коды/категории/recoverable; прокси не используется.
 
-### T011 [P] [US1] Auth lifecycle + SecureStore адаптер в FFI
+- [ ] T011 [P] [US1] Auth lifecycle + SecureStore адаптер в FFI
 
 - **scope_files**: `core/src/auth/mod.rs`, `core/src/auth/token.rs`, `core/src/auth/secure_store.rs`, `core/src/ffi/session.rs`, `core/tests/auth_contract.rs`
 - **steps**:
@@ -141,7 +141,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test auth_contract`
 - **done**: токен сохраняется только через адаптер; 401/403 дают `auth`-ошибку; после `auth_clear` доступ к API без токена невозможен.
 
-### T012 [US3] SQLite-схема v1 и миграции
+- [ ] T012 [US3] SQLite-схема v1 и миграции
 
 - **scope_files**: `core/src/cache/schema.rs`, `core/src/cache/db.rs`, `core/src/cache/mod.rs`, `core/tests/cache_contract.rs`
 - **steps**:
@@ -152,7 +152,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test cache_contract`
 - **done**: миграция создаёт полную схему v1; повторный запуск не ломает данные; тесты проходят.
 
-### T013 [US4] Аудиокэш: LRU-вытеснение, очистка, согласованность файлов и БД
+- [ ] T013 [US4] Аудиокэш: LRU-вытеснение, очистка, согласованность файлов и БД
 
 - **scope_files**: `core/src/cache/audio_cache.rs`, `core/src/cache/db.rs`, `core/tests/cache_contract.rs`
 - **steps**:
@@ -163,7 +163,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test cache_contract`
 - **done**: после вытеснения/очистки БД и файлы согласованы; размер не превышает лимит; повторный трек читается из кэша.
 
-### T014 [US1] API-эндпоинты SoundCloud: feed, search, track, playlists, likes, streams
+- [ ] T014 [US1] API-эндпоинты SoundCloud: feed, search, track, playlists, likes, streams
 
 - **scope_files**: `core/src/api/mod.rs`, `core/src/api/streams.rs`, `core/src/api/models.rs`, `core/tests/api_contract.rs`
 - **steps**:
@@ -174,7 +174,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test api_contract`
 - **done**: FR-002…FR-007 покрыты тестами; сеть не используется в обход ядра.
 
-### T015 [US1] Полная FFI-поверхность API/auth/cache
+- [ ] T015 [US1] Полная FFI-поверхность API/auth/cache
 
 - **scope_files**: `core/src/ffi/mod.rs`, `core/src/ffi/session.rs`, `core/src/ffi/errors.rs`, `core/include/soundcore.h`, `core/tests/ffi_contract.rs`
 - **steps**:
@@ -185,7 +185,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test ffi_contract`; `cargo run --manifest-path core/Cargo.toml --bin cbindgen-check` (или `cargo build` + `git diff --exit-code core/include/soundcore.h`)
 - **done**: все объявленные функции реализованы и покрыты контрактными тестами; утечек строк нет.
 
-### T016 [US1] Очередь событий ядра и диспетчер событий
+- [ ] T016 [US1] Очередь событий ядра и диспетчер событий
 
 - **scope_files**: `core/src/ffi/events.rs`, `core/src/ffi/session.rs`, `core/tests/events_contract.rs`
 - **steps**:
@@ -196,7 +196,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test events_contract`
 - **done**: события упорядочены и валидны; формирование событий не выполняется в audio-callback.
 
-### T017 [US4] Настройки кэша, очистка и событие `CacheStatus`
+- [ ] T017 [US4] Настройки кэша, очистка и событие `CacheStatus`
 
 - **scope_files**: `core/src/cache/db.rs`, `core/src/cache/audio_cache.rs`, `core/src/ffi/session.rs`, `core/tests/events_contract.rs`
 - **steps**:
@@ -206,7 +206,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test events_contract --test cache_contract`
 - **done**: лимит кэша применяется на лету; `CacheStatus` отражает фактические байты/записи/вытеснения.
 
-### T018 [US3] Синхронизация лайков с оптимистичным откатом
+- [ ] T018 [US3] Синхронизация лайков с оптимистичным откатом
 
 - **scope_files**: `core/src/api/models.rs`, `core/src/cache/db.rs`, `core/src/ffi/session.rs`, `core/tests/api_contract.rs`
 - **steps**:
@@ -217,7 +217,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test api_contract`
 - **done**: UI-состояние не расходится с сервером после ошибки; события `LikeChanged` отражают фактические переходы.
 
-### T019 [US1] M1 Checkpoint: интеграция ядра и контрактов
+- [ ] T019 [US1] M1 Checkpoint: интеграция ядра и контрактов
 
 - **scope_files**: `core/tests/api_contract.rs`, `core/tests/auth_contract.rs`, `core/tests/cache_contract.rs`, `core/tests/ffi_contract.rs`, `core/tests/events_contract.rs`
 - **steps**:
@@ -231,7 +231,7 @@
 
 ## M2 — Декодер, DSP, очередь и аудиотракт
 
-### T020 [US1] Полный декодер: SoundCloud HLS/progressive + локальные FLAC/WAV/ALAC
+- [ ] T020 [US1] Полный декодер: SoundCloud HLS/progressive + локальные FLAC/WAV/ALAC
 
 - **scope_files**: `core/src/decode/mod.rs`, `core/src/decode/stream.rs`, `core/src/decode/local.rs`, `core/src/decode/hls.rs`, `core/tests/decode_contract.rs`
 - **steps**:
@@ -242,7 +242,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test decode_contract`
 - **done**: все заявленные форматы декодируются; seek/конец потока/битые данные обрабатываются без паник; кэш исключает повторную загрузку.
 
-### T021 [P] [US2] Ресемплинг `rubato` для 44.1/48/96/192 кГц
+- [ ] T021 [P] [US2] Ресемплинг `rubato` для 44.1/48/96/192 кГц
 
 - **scope_files**: `core/src/dsp/resample.rs`, `core/tests/dsp_numeric.rs`
 - **steps**:
@@ -252,7 +252,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test dsp_numeric resample`
 - **done**: ресемплинг корректен на всех парах частот; при равных частотах сигнал проходит без изменений.
 
-### T022 [P] [US2] Параметрический EQ: все типы RBJ biquad, до 16 полос
+- [ ] T022 [P] [US2] Параметрический EQ: все типы RBJ biquad, до 16 полос
 
 - **scope_files**: `core/src/dsp/biquad.rs`, `core/src/dsp/mod.rs`, `core/tests/dsp_numeric.rs`, `core/tests/dsp_null.rs`
 - **steps**:
@@ -263,7 +263,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test dsp_numeric --test dsp_null`
 - **done**: SC-003 выполняется; все типы фильтров проходят тесты; нет NaN/Inf и щелчков при смене параметров.
 
-### T023 [P] [US2] Preamp/headroom с плавным gain ramp
+- [ ] T023 [P] [US2] Preamp/headroom с плавным gain ramp
 
 - **scope_files**: `core/src/dsp/preamp.rs`, `core/tests/dsp_numeric.rs`
 - **steps**:
@@ -273,7 +273,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test dsp_numeric preamp`
 - **done**: preamp применяется до EQ; изменение параметров не даёт кликов; тесты зелёные.
 
-### T024 [P] [US2] Lookahead-лимитер с компенсацией задержки
+- [ ] T024 [P] [US2] Lookahead-лимитер с компенсацией задержки
 
 - **scope_files**: `core/src/dsp/limiter.rs`, `core/tests/dsp_numeric.rs`
 - **steps**:
@@ -283,7 +283,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test dsp_numeric limiter`
 - **done**: на тестовых сигналах нет сэмплов выше потолка; задержка учтена; тесты проходят.
 
-### T025 [P] [US2] A/B bypass без щелчков + null-тест
+- [ ] T025 [P] [US2] A/B bypass без щелчков + null-тест
 
 - **scope_files**: `core/src/dsp/bypass.rs`, `core/src/dsp/mod.rs`, `core/tests/dsp_null.rs`, `core/tests/dsp_numeric.rs`
 - **steps**:
@@ -293,7 +293,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test dsp_null --test dsp_numeric bypass`
 - **done**: SC-004 и null-тест проходят; переключение A/B не создаёт слышимых артефактов.
 
-### T026 [US2] Пресеты EQ: модель, валидация, экспорт/импорт
+- [ ] T026 [US2] Пресеты EQ: модель, валидация, экспорт/импорт
 
 - **scope_files**: `core/src/dsp/preset.rs`, `core/tests/preset_contract.rs`, `core/src/ffi/session.rs`
 - **steps**:
@@ -304,7 +304,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test preset_contract`
 - **done**: SC-011 выполняется; импорт валидного пресета сохраняет все параметры; невалидный отклоняется безопасно.
 
-### T027 [US2] Композиция DSP-пайплайна и атомарные снимки параметров
+- [ ] T027 [US2] Композиция DSP-пайплайна и атомарные снимки параметров
 
 - **scope_files**: `core/src/dsp/mod.rs`, `core/src/ffi/session.rs`, `core/src/ffi/ring.rs`, `core/tests/dsp_null.rs`
 - **steps**:
@@ -315,7 +315,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test dsp_null --test dsp_numeric`
 - **done**: цепочка работает end-to-end; параметры применяются без разрыва звука; RT-требования соблюдены.
 
-### T028 [US1] Очередь воспроизведения и транспорт (play/pause/seek/next/previous)
+- [ ] T028 [US1] Очередь воспроизведения и транспорт (play/pause/seek/next/previous)
 
 - **scope_files**: `core/src/ffi/session.rs`, `core/src/ffi/events.rs`, `core/tests/playback_contract.rs`
 - **steps**:
@@ -326,7 +326,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test playback_contract`
 - **done**: FR-009 и переходы состояний работают; при паузе генерация `Position` прекращается; ошибки не ломают очередь.
 
-### T029 [US1] Ring buffer, underrun и события `Buffer`/`Position`
+- [ ] T029 [US1] Ring buffer, underrun и события `Buffer`/`Position`
 
 - **scope_files**: `core/src/ffi/ring.rs`, `core/src/ffi/events.rs`, `core/src/ffi/session.rs`, `core/tests/events_contract.rs`, `core/tests/ffi_contract.rs`
 - **steps**:
@@ -337,7 +337,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test events_contract --test ffi_contract`
 - **done**: underrun не роняет поток; события соответствуют контракту; RT-аудит чистый.
 
-### T030 [US1] Согласование выходного формата и события `OutputFormat`
+- [ ] T030 [US1] Согласование выходного формата и события `OutputFormat`
 
 - **scope_files**: `core/src/ffi/session.rs`, `core/src/ffi/events.rs`, `core/tests/output_format_contract.rs`
 - **steps**:
@@ -348,7 +348,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test output_format_contract`
 - **done**: события достоверно отражают фактический выход; при несовместимом формате есть `fallback_reason`.
 
-### T031 [US1] M2 Checkpoint: DSP + FFI + события
+- [ ] T031 [US1] M2 Checkpoint: DSP + FFI + события
 
 - **scope_files**: `core/tests/dsp_numeric.rs`, `core/tests/dsp_null.rs`, `core/tests/ffi_contract.rs`, `core/tests/events_contract.rs`, `core/tests/preset_contract.rs`, `core/tests/playback_contract.rs`, `core/tests/output_format_contract.rs`
 - **steps**:
@@ -362,7 +362,7 @@
 
 ## M3 — Windows UI, WASAPI shared, SMTC/трей, EQ-пресеты
 
-### T032 [US1] WinUI 3 shell, P/Invoke CoreInterop, генерация design tokens
+- [ ] T032 [US1] WinUI 3 shell, P/Invoke CoreInterop, генерация design tokens
 
 - **scope_files**: `apps/windows/BetterSoundCloud.Windows/BetterSoundCloud.Windows.csproj`, `App.xaml`, `App.xaml.cs`, `MainWindow.xaml`, `MainWindow.xaml.cs`, `Native/CoreInterop.cs`, `Design/DesignTokens.Generated.cs`, `tools/gen-tokens-windows.ps1` (или MSBuild target)
 - **steps**:
@@ -373,7 +373,7 @@
 - **verify**: `dotnet build apps/windows/BetterSoundCloud.Windows/BetterSoundCloud.Windows.csproj -c Debug`
 - **done**: приложение запускается, создаёт/уничтожает handle ядра, использует только сгенерированные токены.
 
-### T033 [US1] Windows: экран ручного `oauth_token` и DPAPI/Credential Manager адаптер
+- [ ] T033 [US1] Windows: экран ручного `oauth_token` и DPAPI/Credential Manager адаптер
 
 - **scope_files**: `apps/windows/BetterSoundCloud.Windows/Views/TokenView.xaml(.cs)`, `Platform/TokenStore.cs`, `ViewModels/TokenViewModel.cs`, `Native/CoreInterop.cs`
 - **steps**:
@@ -384,7 +384,7 @@
 - **verify**: `dotnet test apps/windows/BetterSoundCloud.Windows.Tests/` (или `dotnet build` + ручной сценарий quickstart)
 - **done**: FR-001 выполнен: токен не хранится в файлах/логах, экран закрывается после сохранения, WebView отсутствует.
 
-### T034 [US1] Windows: лента, поиск, трек, плейлист, лайки, очередь
+- [ ] T034 [US1] Windows: лента, поиск, трек, плейлист, лайки, очередь
 
 - **scope_files**: `apps/windows/BetterSoundCloud.Windows/Views/FeedView.xaml(.cs)`, `SearchView.xaml(.cs)`, `PlaylistView.xaml(.cs)`, `LikesView.xaml(.cs)`, `PlayerView.xaml(.cs)`, `ViewModels/*.cs`, `Native/CoreInterop.cs`
 - **steps**:
@@ -395,7 +395,7 @@
 - **verify**: `dotnet build apps/windows/BetterSoundCloud.Windows/BetterSoundCloud.Windows.csproj -c Debug` + ручной сценарий US1/US3 из `quickstart.md`
 - **done**: US1 и US3 работают на Windows; UI получает данные только через C ABI.
 
-### T035 [US1] Windows: WASAPI shared и интеграция с аудиовыходом ядра
+- [ ] T035 [US1] Windows: WASAPI shared и интеграция с аудиовыходом ядра
 
 - **scope_files**: `apps/windows/BetterSoundCloud.Windows/Audio/WasapiOutput.cs`, `Audio/FormatNegotiator.cs`, `Native/CoreInterop.cs`
 - **steps**:
@@ -406,7 +406,7 @@
 - **verify**: `dotnet build apps/windows/BetterSoundCloud.Windows/BetterSoundCloud.Windows.csproj -c Debug` + трек ≥ 30 с, переключение частот
 - **done**: звук идёт через ядро; callback без аллокаций/локов; `OutputFormat` обновляется корректно.
 
-### T036 [US1] Windows: SMTC, медиа-клавиши и трей
+- [ ] T036 [US1] Windows: SMTC, медиа-клавиши и трей
 
 - **scope_files**: `apps/windows/BetterSoundCloud.Windows/Platform/Smtc.cs`, `Platform/TrayIcon.cs`, `MainWindow.xaml.cs`, `App.xaml.cs`
 - **steps**:
@@ -417,7 +417,7 @@
 - **verify**: `dotnet build apps/windows/BetterSoundCloud.Windows/BetterSoundCloud.Windows.csproj -c Debug` + ручной чек-лист SMTC/трея
 - **done**: медиа-клавиши и SMTC управляют воспроизведением; трей работает; WebView отсутствует.
 
-### T037 [US2] Windows: EQ UI, пресеты и A/B bypass
+- [ ] T037 [US2] Windows: EQ UI, пресеты и A/B bypass
 
 - **scope_files**: `apps/windows/BetterSoundCloud.Windows/Views/EqView.xaml(.cs)`, `ViewModels/EqViewModel.cs`, `Controls/EqGraph.cs`, `Native/CoreInterop.cs`
 - **steps**:
@@ -428,7 +428,7 @@
 - **verify**: `dotnet build apps/windows/BetterSoundCloud.Windows/BetterSoundCloud.Windows.csproj -c Debug` + ручной сценарий US2
 - **done**: FR-010…FR-015 работают на Windows; A/B без щелчков (визуально/на слух + тесты ядра).
 
-### T038 [US1] M3 Checkpoint: Windows MVP и использование токенов
+- [ ] T038 [US1] M3 Checkpoint: Windows MVP и использование токенов
 
 - **scope_files**: `apps/windows/BetterSoundCloud.Windows/**`, `docs/DESIGN.md`
 - **steps**:
@@ -442,7 +442,7 @@
 
 ## M4 — Android UI (Compose), MediaSessionService, PCM-вывод, EQ-пресеты
 
-### T039 [US1] Android: Compose shell, JNI bridge, Keystore-токен, design tokens
+- [ ] T039 [US1] Android: Compose shell, JNI bridge, Keystore-токен, design tokens
 
 - **scope_files**: `apps/android/app/src/main/java/.../MainActivity.kt`, `ui/TokenScreen.kt`, `ui/theme/DesignTokens.kt`, `core/CoreBridge.kt`, `platform/TokenStore.kt`, `tools/gen-tokens-android.kts` (или Gradle task), `apps/android/app/build.gradle.kts`
 - **steps**:
@@ -453,7 +453,7 @@
 - **verify**: `cd apps/android && ./gradlew :app:assembleDebug :app:testDebugUnitTest`
 - **done**: приложение собирается, токен сохраняется в защищённом хранилище, токены применяются, WebView отсутствует.
 
-### T040 [US1] Android: Media3 `MediaSessionService` (`mediaPlayback`) и адаптер `CorePlayer`
+- [ ] T040 [US1] Android: Media3 `MediaSessionService` (`mediaPlayback`) и адаптер `CorePlayer`
 
 - **scope_files**: `apps/android/app/src/main/java/.../playback/PlaybackService.kt`, `playback/CorePlayer.kt`, `apps/android/app/src/main/AndroidManifest.xml`
 - **steps**:
@@ -464,7 +464,7 @@
 - **verify**: `cd apps/android && ./gradlew :app:assembleDebug :app:testDebugUnitTest` + ручной сценарий с локскрином/наушниками
 - **done**: MediaSessionService работает; управление с уведомления/локскрина/наушников синхронизировано с ядром; декодирование в ядре, не в ExoPlayer.
 
-### T041 [US1] Android: кастомный PCM-вывод AudioTrack/AAudio
+- [ ] T041 [US1] Android: кастомный PCM-вывод AudioTrack/AAudio
 
 - **scope_files**: `apps/android/app/src/main/java/.../audio/AudioTrackOutput.kt`, `audio/AaAudioOutput.kt`, `audio/OutputRouter.kt`, `core/CoreBridge.kt`
 - **steps**:
@@ -475,7 +475,7 @@
 - **verify**: `cd apps/android && ./gradlew :app:assembleDebug :app:connectedDebugAndroidTest` + 30 с воспроизведения
 - **done**: звук идёт через PCM-вывод приложения; Buffer/Position/OutputFormat события работают; переключение AudioTrack↔AAudio не роняет приложение.
 
-### T042 [US1] Android: Compose-экраны ленты, поиска, плейлистов, лайков и плеера
+- [ ] T042 [US1] Android: Compose-экраны ленты, поиска, плейлистов, лайков и плеера
 
 - **scope_files**: `apps/android/app/src/main/java/.../ui/FeedScreen.kt`, `SearchScreen.kt`, `PlaylistScreen.kt`, `LikesScreen.kt`, `PlayerScreen.kt`, `MiniPlayer.kt`, `ui/AppNav.kt`, `ui/*ViewModel.kt`
 - **steps**:
@@ -486,7 +486,7 @@
 - **verify**: `cd apps/android && ./gradlew :app:assembleDebug :app:testDebugUnitTest` + ручной сценарий US1/US3
 - **done**: US1 и US3 работают на Android; UI не содержит сети/декодирования/DSP.
 
-### T043 [US2] Android: EQ UI, пресеты и A/B bypass
+- [ ] T043 [US2] Android: EQ UI, пресеты и A/B bypass
 
 - **scope_files**: `apps/android/app/src/main/java/.../ui/EqScreen.kt`, `ui/EqViewModel.kt`, `ui/EqGraph.kt`, `core/CoreBridge.kt`
 - **steps**:
@@ -497,7 +497,7 @@
 - **verify**: `cd apps/android && ./gradlew :app:assembleDebug :app:testDebugUnitTest` + ручной сценарий US2
 - **done**: FR-010…FR-015 работают на Android; пресеты экспортируются/импортируются; A/B переключается без разрыва звука.
 
-### T044 [US1] M4 Checkpoint: Android MVP
+- [ ] T044 [US1] M4 Checkpoint: Android MVP
 
 - **scope_files**: `apps/android/app/**`, `docs/DESIGN.md`
 - **steps**:
@@ -511,7 +511,7 @@
 
 ## M5 — Linux UI (GTK4), PipeWire/ALSA, EQ-пресеты, общие токены
 
-### T045 [US1] Linux: GTK4 shell, C ABI bindings, libsecret-токен, tokens
+- [ ] T045 [US1] Linux: GTK4 shell, C ABI bindings, libsecret-токен, tokens
 
 - **scope_files**: `apps/linux/Cargo.toml`, `apps/linux/src/main.rs`, `apps/linux/src/ffi.rs`, `apps/linux/src/platform/token_store.rs`, `apps/linux/resources/tokens.css`, `apps/linux/build.rs` (генерация CSS из `design/tokens.json`)
 - **steps**:
@@ -522,7 +522,7 @@
 - **verify**: `cargo build --manifest-path apps/linux/Cargo.toml` + `cargo test --manifest-path apps/linux/Cargo.toml`
 - **done**: приложение запускается, токен хранится в libsecret, WebView отсутствует, стили используют сгенерированные токены.
 
-### T046 [US1] Linux: вывод PipeWire/ALSA (общий режим) и интеграция с ядром
+- [ ] T046 [US1] Linux: вывод PipeWire/ALSA (общий режим) и интеграция с ядром
 
 - **scope_files**: `apps/linux/src/audio/mod.rs`, `apps/linux/src/audio/pipewire.rs`, `apps/linux/src/audio/alsa.rs`, `apps/linux/src/audio/output.rs`, `apps/linux/src/audio/format.rs`
 - **steps**:
@@ -533,7 +533,7 @@
 - **verify**: `cargo build --manifest-path apps/linux/Cargo.toml` + воспроизведение ≥ 30 с, переключение устройств/частот
 - **done**: звук идёт через ядро; `OutputFormat` обновляется; PipeWire/ALSA переключаются корректно.
 
-### T047 [US1] Linux: GTK4 экраны ленты, поиска, плейлистов, лайков и плеера
+- [ ] T047 [US1] Linux: GTK4 экраны ленты, поиска, плейлистов, лайков и плеера
 
 - **scope_files**: `apps/linux/src/ui/mod.rs`, `ui/player.rs`, `ui/feed.rs`, `ui/search.rs`, `ui/playlist.rs`, `ui/likes.rs`, `ui/settings.rs`
 - **steps**:
@@ -544,7 +544,7 @@
 - **verify**: `cargo test --manifest-path apps/linux/Cargo.toml` + ручной сценарий US1/US3
 - **done**: US1 и US3 работают на Linux; бизнес-логики в UI нет; используются токены.
 
-### T048 [US2] Linux: EQ UI, пресеты и A/B bypass
+- [ ] T048 [US2] Linux: EQ UI, пресеты и A/B bypass
 
 - **scope_files**: `apps/linux/src/ui/eq.rs`, `apps/linux/src/ui/eq_graph.rs`, `apps/linux/src/ffi.rs`
 - **steps**:
@@ -555,7 +555,7 @@
 - **verify**: `cargo build --manifest-path apps/linux/Cargo.toml` + ручной сценарий US2
 - **done**: FR-010…FR-015 работают на Linux; A/B без щелчков; пресеты сохраняются/экспортируются.
 
-### T049 [US1] Кросс-платформенная проверка design tokens и документации
+- [ ] T049 [US1] Кросс-платформенная проверка design tokens и документации
 
 - **scope_files**: `design/tokens.json`, `design/check-tokens.mjs`, `docs/DESIGN.md`, `apps/windows/.../Design/DesignTokens.Generated.cs`, `apps/android/.../ui/theme/DesignTokens.kt`, `apps/linux/resources/tokens.css`
 - **steps**:
@@ -565,7 +565,7 @@
 - **verify**: `node design/check-tokens.mjs`
 - **done**: чек-токенов зелёный; все три UI используют один источник токенов; документация актуальна.
 
-### T050 [US1] M5 Checkpoint: все три UI MVP
+- [ ] T050 [US1] M5 Checkpoint: все три UI MVP
 
 - **scope_files**: `apps/linux/**`, `apps/windows/**`, `apps/android/**`, `docs/DESIGN.md`
 - **steps**:
@@ -579,7 +579,7 @@
 
 ## M6 — Bit-perfect и локальные lossless-файлы
 
-### T051 [US5] Локальная библиотека FLAC/WAV/ALAC: импорт, метаданные, ошибки
+- [ ] T051 [US5] Локальная библиотека FLAC/WAV/ALAC: импорт, метаданные, ошибки
 
 - **scope_files**: `core/src/cache/db.rs`, `core/src/decode/local.rs`, `core/src/ffi/session.rs`, `core/tests/local_library.rs`
 - **steps**:
@@ -590,7 +590,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test local_library`
 - **done**: FR-017 выполнен на уровне ядра; локальные файлы играют через общий декодер/DSP; ошибки обрабатываются.
 
-### T052 [US5] Windows: WASAPI exclusive и fallback
+- [ ] T052 [US5] Windows: WASAPI exclusive и fallback
 
 - **scope_files**: `apps/windows/BetterSoundCloud.Windows/Audio/WasapiOutput.cs`, `Audio/WasapiExclusiveOutput.cs`, `Audio/FormatNegotiator.cs`, `Native/CoreInterop.cs`, `ViewModels/SettingsViewModel.cs`
 - **steps**:
@@ -601,7 +601,7 @@
 - **verify**: `dotnet build apps/windows/BetterSoundCloud.Windows/BetterSoundCloud.Windows.csproj -c Debug` + ручной тест exclusive/fallback на Windows
 - **done**: FR-018/FR-021 выполнены; в exclusive без DSP выход соответствует формату файла; fallback ≤ 2 с с событием `OutputFormat`.
 
-### T053 [US5] Android 14+ USB-DAC bit-perfect + fallback ≤ 2 с
+- [ ] T053 [US5] Android 14+ USB-DAC bit-perfect + fallback ≤ 2 с
 
 - **scope_files**: `apps/android/app/src/main/java/.../audio/UsbDacRouter.kt`, `audio/OutputRouter.kt`, `audio/AudioTrackOutput.kt`, `audio/AaAudioOutput.kt`, `audio/UsbDacOutput.kt`, `platform/UsbDeviceMonitor.kt`, `apps/android/app/src/main/AndroidManifest.xml`
 - **steps**:
@@ -612,7 +612,7 @@
 - **verify**: `cd apps/android && ./gradlew :app:assembleDebug :app:connectedDebugAndroidTest` + ручной тест на Android 14+ с USB-DAC (вкл/выкл DAC во время игры)
 - **done**: FR-019/FR-021 выполнены; на совместимом DAC формат совпадает с файлом; отключение DAC не роняет воспроизведение.
 
-### T054 [US5] Linux: PipeWire/ALSA bit-perfect и fallback
+- [ ] T054 [US5] Linux: PipeWire/ALSA bit-perfect и fallback
 
 - **scope_files**: `apps/linux/src/audio/pipewire.rs`, `apps/linux/src/audio/alsa.rs`, `apps/linux/src/audio/format.rs`, `apps/linux/src/audio/output.rs`
 - **steps**:
@@ -623,7 +623,7 @@
 - **verify**: `cargo build --manifest-path apps/linux/Cargo.toml` + ручной тест bit-perfect/fallback на PipeWire и ALSA
 - **done**: FR-020/FR-021 выполнены; bit-perfect подтверждается фактическим форматом; fallback работает.
 
-### T055 [US5] Политика bit-perfect vs DSP и контракт `OutputFormat`
+- [ ] T055 [US5] Политика bit-perfect vs DSP и контракт `OutputFormat`
 
 - **scope_files**: `core/src/ffi/session.rs`, `core/tests/output_format_contract.rs`, `specs/001-soundcloud-hifi-player/contracts/events.md`
 - **steps**:
@@ -634,7 +634,7 @@
 - **verify**: `cargo test --manifest-path core/Cargo.toml --test output_format_contract`
 - **done**: UI всегда получает достоверный `bit_perfect`/`fallback_reason`; тесты зелёные.
 
-### T056 [US5] Windows: экран локальной библиотеки и индикатор bit-perfect
+- [ ] T056 [US5] Windows: экран локальной библиотеки и индикатор bit-perfect
 
 - **scope_files**: `apps/windows/BetterSoundCloud.Windows/Views/LibraryView.xaml(.cs)`, `ViewModels/LibraryViewModel.cs`, `Controls/OutputFormatBadge.cs`, `Native/CoreInterop.cs`
 - **steps**:
@@ -644,7 +644,7 @@
 - **verify**: `dotnet build apps/windows/BetterSoundCloud.Windows/BetterSoundCloud.Windows.csproj -c Debug` + ручной сценарий US5
 - **done**: пользователь видит локальные треки, играет их и видит достоверный статус bit-perfect/fallback.
 
-### T057 [US5] Android: экран локальной библиотеки и индикатор bit-perfect
+- [ ] T057 [US5] Android: экран локальной библиотеки и индикатор bit-perfect
 
 - **scope_files**: `apps/android/app/src/main/java/.../ui/LibraryScreen.kt`, `ui/LibraryViewModel.kt`, `ui/OutputFormatBadge.kt`, `core/CoreBridge.kt`
 - **steps**:
@@ -654,7 +654,7 @@
 - **verify**: `cd apps/android && ./gradlew :app:assembleDebug :app:testDebugUnitTest` + ручной сценарий US5
 - **done**: локальная библиотека и статус bit-perfect/USB-DAC работают на Android.
 
-### T058 [US5] Linux: экран локальной библиотеки и индикатор bit-perfect
+- [ ] T058 [US5] Linux: экран локальной библиотеки и индикатор bit-perfect
 
 - **scope_files**: `apps/linux/src/ui/library.rs`, `apps/linux/src/ui/output_badge.rs`, `apps/linux/src/ffi.rs`
 - **steps**:
@@ -664,7 +664,7 @@
 - **verify**: `cargo build --manifest-path apps/linux/Cargo.toml` + ручной сценарий US5
 - **done**: локальная библиотека и статус bit-perfect/fallback работают на Linux.
 
-### T059 [US5] M6 Gate: матрица устройств, bit-perfect passthrough, финальная проверка
+- [ ] T059 [US5] M6 Gate: матрица устройств, bit-perfect passthrough, финальная проверка
 
 - **scope_files**: `specs/001-soundcloud-hifi-player/m6-gate-report.md`, `specs/001-soundcloud-hifi-player/quickstart.md`, `docs/DESIGN.md`
 - **steps**:
