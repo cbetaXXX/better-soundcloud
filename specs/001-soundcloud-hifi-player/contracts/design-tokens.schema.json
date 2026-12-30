@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://better-soundcloud.local/schemas/design-tokens-v1.json",
+  "title": "Design Tokens v1",
+  "type": "object",
+  "required": ["version", "color", "typography", "spacing", "radius", "motion", "layout"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "meta": {
+      "type": "object",
+      "required": ["name", "updated"],
+      "properties": {
+        "name": { "type": "string" },
+        "updated": { "type": "string" }
+      }
+    },
+    "color": {
+      "type": "object",
+      "required": ["bg", "surface", "surfaceAlt", "border", "text", "textMuted", "accent", "accentText", "success", "warning", "danger", "bitPerfect", "bypass"],
+      "additionalProperties": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$" }
+    },
+    "typography": {
+      "type": "object",
+      "required": ["fontFamily", "fontFamilyMono", "scale"],
+      "properties": {
+        "fontFamily": { "type": "string" },
+        "fontFamilyMono": { "type": "string" },
+        "scale": {
+          "type": "object",
+          "required": ["caption", "body", "title", "display"],
+          "additionalProperties": { "type": "number", "minimum": 8, "maximum": 96 }
+        }
+      }
+    },
+    "spacing": {
+      "type": "object",
+      "required": ["xs", "sm", "md", "lg", "xl", "xxl"],
+      "additionalProperties": { "type": "number", "minimum": 0 }
+    },
+    "radius": {
+      "type": "object",
+      "required": ["sm", "md", "lg", "pill"],
+      "additionalProperties": { "type": "number", "minimum": 0 }
+    },
+    "motion": {
+      "type": "object",
+      "required": ["fastMs", "baseMs", "slowMs", "bypassCrossfadeMs"],
+      "additionalProperties": { "type": "number", "minimum": 0 }
+    },
+    "layout": {
+      "type": "object",
+      "required": ["sidebarWidth", "playerBarHeight", "touchTargetMin", "breakpointCompact"],
+      "additionalProperties": { "type": "number", "minimum": 0 }
+    }
+  }
+}
