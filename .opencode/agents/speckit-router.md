@@ -36,5 +36,12 @@ Rules:
   default reviewer-gpt for code tasks, reviewer-claude (haiku) only for trivial
   docs/config tasks, reviewer-kimi or reviewer-glm for a different perspective or
   when a previous attempt was denied.
+- Host environment: Windows. Rust/cargo and Node are available; .NET SDK is not
+  installed; Android SDK/Gradle and Linux GTK/PipeWire/ALSA toolchains are not
+  available. For tasks whose verify commands require unavailable toolchains or real
+  audio hardware, do NOT put those commands in `gate`; use runnable deterministic
+  checks instead (e.g. `["git","diff","--check"]` plus JSON/static validation with
+  available tools). For Rust core tasks prefer `cargo test`/`cargo fmt --check`/
+  `cargo clippy` gates.
 - Never return invalid JSON types: integers must be JSON numbers, paths must not be
   absolute and must not contain backslashes or `..`.
