@@ -1,0 +1,27 @@
+# Orchestrator state and worktrees
+.speckit-orchestrator/
+
+# Rust
+target/
+Cargo.lock
+
+# .NET / Windows
+bin/
+obj/
+*.user
+
+# Android / Gradle
+.gradle/
+local.properties
+*.apk
+*.aab
+
+# Caches / local env
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

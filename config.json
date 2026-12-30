@@ -1,0 +1,80 @@
+{
+  "models": {
+    "router": "opencode-go/beam-contributor"
+  },
+  "routes": {
+    "executor-deepseek": "blazeapi/free/deepseek-v4.1-flash-1214",
+    "executor-glm": "blazeapi/free/glm-5.4",
+    "executor-qwen": "blazeapi/free/qwen4",
+    "executor-kimi": "blazeapi/free/kimi-k3.1-pro",
+    "reviewer-claude": "blazeapi/free/claude-opus-4-5",
+    "reviewer-gpt": "blazeapi/free/gpt-6.2-sol",
+    "reviewer-kimi": "blazeapi/free/kimi-k3.1-pro",
+    "reviewer-glm": "blazeapi/free/glm-5.4"
+  },
+  "limits": {
+    "max_again": 2,
+    "max_denied": 2
+  },
+  "dependencies": {
+    "approved": [
+      "reqwest",
+      "ureq",
+      "rustls",
+      "serde",
+      "serde_json",
+      "rusqlite",
+      "symphonia",
+      "rubato",
+      "rtrb",
+      "cbindgen",
+      "parking_lot",
+      "thiserror",
+      "anyhow",
+      "jni",
+      "hound",
+      "proptest",
+      "NAudio",
+      "Microsoft.WindowsAppSDK",
+      "Microsoft.Windows.SDK.BuildTools",
+      "Microsoft.Extensions.DependencyInjection",
+      "xunit",
+      "xunit.runner.visualstudio",
+      "Microsoft.NET.Test.Sdk",
+      "androidx.core:core-ktx",
+      "androidx.activity:activity-compose",
+      "androidx.compose:compose-bom",
+      "androidx.compose.ui:ui",
+      "androidx.compose.ui:ui-tooling-preview",
+      "androidx.compose.material3:material3",
+      "androidx.lifecycle:lifecycle-runtime-ktx",
+      "androidx.media3:media3-session",
+      "androidx.media3:media3-common",
+      "androidx.media3:media3-exoplayer",
+      "androidx.security:security-crypto",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-android",
+      "junit:junit",
+      "androidx.test.ext:junit",
+      "androidx.test:runner",
+      "gtk4",
+      "pipewire",
+      "alsa",
+      "libsecret",
+      "serde_json"
+    ]
+  },
+  "gates": {
+    "audio_domain": {
+      "enabled": false,
+      "markers": []
+    }
+  },
+  "timeout_seconds": 900,
+  "opencode_bin": "C:\\Users\\BetaBlogger\\AppData\\Roaming\\rune-opencode.stable\\cli\\2.7.0-x64-c03b5d19a6ea\\opencode-cli.exe",
+  "worktree": {
+    "base_ref": "HEAD",
+    "path": null,
+    "branch": null
+  },
+  "state_dir": ".speckit-orchestrator"
+}
