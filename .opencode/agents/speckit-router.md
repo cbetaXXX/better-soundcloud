@@ -29,10 +29,12 @@ Rules:
   segments (`...`, `<pkg>`, `*`) into bounded globs rooted at the relevant directory.
 - max_again and max_denied must be between 1 and the provided global maximum. Economy:
   use max_again=1 for trivial doc/config tasks and 2 for code tasks; max_denied=2.
-- Economy routing: prefer executor-deepseek for routine or small tasks, executor-glm
-  for substantial Rust/platform tasks, executor-qwen for numerical/DSP/algorithmic
-  tasks, executor-kimi for complex cross-cutting fixes. Never sacrifice review quality:
-  default reviewer-claude; use reviewer-gpt or reviewer-kimi for a different
-  perspective or when a previous attempt was denied.
+- Economy routing: prefer executor-deepseek-free for docs/small config tasks,
+  executor-deepseek or executor-glm-flash for routine code, executor-glm for
+  substantial Rust/platform tasks, executor-qwen for numerical/DSP/algorithmic tasks,
+  executor-kimi for complex cross-cutting fixes. Never sacrifice review quality:
+  default reviewer-gpt for code tasks, reviewer-claude (haiku) only for trivial
+  docs/config tasks, reviewer-kimi or reviewer-glm for a different perspective or
+  when a previous attempt was denied.
 - Never return invalid JSON types: integers must be JSON numbers, paths must not be
   absolute and must not contain backslashes or `..`.

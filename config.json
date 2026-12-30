@@ -3,14 +3,16 @@
     "router": "opencode-go/beam-contributor"
   },
   "routes": {
-    "executor-deepseek": "blazeapi/free/deepseek-v4.1-flash-1214",
-    "executor-glm": "blazeapi/free/glm-5.4",
-    "executor-qwen": "blazeapi/free/qwen4",
-    "executor-kimi": "blazeapi/free/kimi-k3.1-pro",
-    "reviewer-claude": "blazeapi/free/claude-opus-4-5",
-    "reviewer-gpt": "blazeapi/free/gpt-6.2-sol",
-    "reviewer-kimi": "blazeapi/free/kimi-k3.1-pro",
-    "reviewer-glm": "blazeapi/free/glm-5.4"
+    "executor-deepseek-free": "opencode/deepseek-v4.1-flash-free",
+    "executor-deepseek": "opencode-go/deepseek-v4.1-flash-fast",
+    "executor-glm-flash": "opencode-go/glm-5.3-flash",
+    "executor-glm": "opencode-go/glm-5.4",
+    "executor-qwen": "opencode-go/qwen3.8-flash",
+    "executor-kimi": "opencode-go/kimi-k3.1-pro",
+    "reviewer-gpt": "opencode-go/gpt-6-luna",
+    "reviewer-kimi": "opencode-go/kimi-k3.1-pro",
+    "reviewer-glm": "opencode-go/glm-5.4",
+    "reviewer-claude": "opencode-go/claude-haiku-5-5"
   },
   "limits": {
     "max_again": 2,
@@ -59,8 +61,7 @@
       "gtk4",
       "pipewire",
       "alsa",
-      "libsecret",
-      "serde_json"
+      "libsecret"
     ]
   },
   "gates": {
